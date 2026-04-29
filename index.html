@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nmap Security Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-radar"></i>
+                <span>NmapDash</span>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-section-title">Types of Scan</div>
+                <a href="#" class="nav-item active" data-target="host-discovery">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Host Discovery</span>
+                </a>
+                <a href="#" class="nav-item" data-target="port-scanning">
+                    <i class="fa-solid fa-door-open"></i>
+                    <span>Port Scanning</span>
+                </a>
+                <a href="#" class="nav-item" data-target="detection">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Service & OS Detect</span>
+                </a>
+                <a href="#" class="nav-item" data-target="evasion">
+                    <i class="fa-solid fa-user-ninja"></i>
+                    <span>Evasion & Vuln</span>
+                </a>
+                <a href="#" class="nav-item" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-target="scans">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Scan History</span>
+                </a>
+                <a href="#" class="nav-item" data-target="topology">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <span>Topology</span>
+                </a>
+                <a href="#" class="nav-item" data-target="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar glass-panel">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search hosts, ports, vulnerabilities...">
+                </div>
+                <div class="user-profile">
+                    <div class="status-indicator online"></div>
+                    <span>Auditor</span>
+                    <img src="https://ui-avatars.com/api/?name=Auditor&background=0D8ABC&color=fff" alt="Profile">
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard View -->
+                <section id="dashboard" class="view-section">
+                    <div class="header-section">
+                        <h1>Network Overview</h1>
+                        <p>Real-time security auditing and monitoring</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon pulse-green"><i class="fa-solid fa-server"></i></div>
+                            <div class="stat-info">
+                                <h3>Active Hosts</h3>
+                                <p class="stat-value">24</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon pulse-blue"><i class="fa-solid fa-door-open"></i></div>
+                            <div class="stat-info">
+                                <h3>Open Ports</h3>
+                                <p class="stat-value">142</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon pulse-red"><i class="fa-solid fa-shield-virus"></i></div>
+                            <div class="stat-info">
+                                <h3>Vulnerabilities</h3>
+                                <p class="stat-value">7</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon pulse-purple"><i class="fa-solid fa-network-wired"></i></div>
+                            <div class="stat-info">
+                                <h3>Subnets Mapped</h3>
+                                <p class="stat-value">3</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-widgets">
+                        <div class="widget glass-panel scan-activity">
+                            <h2>Recent Activity</h2>
+                            <ul class="activity-list">
+                                <li>
+                                    <span class="time">10:45 AM</span>
+                                    <span class="action">Completed SYN Stealth Scan on 192.168.1.0/24</span>
+                                    <span class="status success">Success</span>
+                                </li>
+                                <li>
+                                    <span class="time">09:30 AM</span>
+                                    <span class="action">Started NSE Vuln Scan on target.local</span>
+                                    <span class="status running">Running</span>
+                                </li>
+                                <li>
+                                    <span class="time">Yesterday</span>
+                                    <span class="action">UDP Port Scan completed for perimeter router</span>
+                                    <span class="status success">Success</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="widget glass-panel OS-distribution">
+                            <h2>OS Distribution</h2>
+                            <div class="os-bars">
+                                <div class="os-bar-item">
+                                    <span>Linux (Ubuntu/Debian)</span>
+                                    <div class="bar-bg"><div class="bar-fill blue" style="width: 60%;"></div></div>
+                                </div>
+                                <div class="os-bar-item">
+                                    <span>Windows Server</span>
+                                    <div class="bar-bg"><div class="bar-fill red" style="width: 25%;"></div></div>
+                                </div>
+                                <div class="os-bar-item">
+                                    <span>Cisco IOS</span>
+                                    <div class="bar-bg"><div class="bar-fill green" style="width: 15%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Host Discovery View -->
+                <section id="host-discovery" class="view-section active">
+                    <div class="header-section">
+                        <h1>Host Discovery</h1>
+                        <p>Find active devices on the network</p>
+                    </div>
+                    <div class="scan-layout">
+                        <form class="glass-panel scan-form" data-type="host-discovery">
+                            <div class="form-group">
+                                <label>Target Specification</label>
+                                <input type="text" class="target-input" placeholder="e.g., 192.168.1.0/24" required>
+                            </div>
+                            <div class="options-column">
+                                <label class="toggle-control"><input type="checkbox" value="-sn" checked><span class="control"></span><span class="label-text">Ping Scan (Disable port scan) <span class="tag">-sn</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="-PR"><span class="control"></span><span class="label-text">ARP Discovery <span class="tag">-PR</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="-R"><span class="control"></span><span class="label-text">DNS Resolution <span class="tag">-R</span></span></label>
+                            </div>
+                            <div class="form-actions mt-20">
+                                <button type="submit" class="btn btn-primary btn-start-scan"><i class="fa-solid fa-play"></i> Initiate Discovery</button>
+                            </div>
+                        </form>
+                        <div class="terminal-container glass-panel">
+                            <div class="terminal-header"><span class="terminal-title">Console Output</span></div>
+                            <div class="terminal-body terminal-output"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Port Scanning View -->
+                <section id="port-scanning" class="view-section">
+                    <div class="header-section">
+                        <h1>Port Scanning</h1>
+                        <p>Discover open, closed, or filtered ports</p>
+                    </div>
+                    <div class="scan-layout">
+                        <form class="glass-panel scan-form" data-type="port-scanning">
+                            <div class="form-group">
+                                <label>Target Specification</label>
+                                <input type="text" class="target-input" placeholder="e.g., 192.168.1.1" required>
+                            </div>
+                            <div class="options-column">
+                                <label class="toggle-control"><input type="checkbox" value="-sS" checked><span class="control"></span><span class="label-text">TCP SYN Scan <span class="tag">-sS</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="-sT"><span class="control"></span><span class="label-text">TCP Connect Scan <span class="tag">-sT</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="-sU"><span class="control"></span><span class="label-text">UDP Scan <span class="tag">-sU</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="-p-"><span class="control"></span><span class="label-text">Scan All Ports <span class="tag">-p-</span></span></label>
+                            </div>
+                            <div class="form-actions mt-20">
+                                <button type="submit" class="btn btn-primary btn-start-scan"><i class="fa-solid fa-play"></i> Initiate Port Scan</button>
+                            </div>
+                        </form>
+                        <div class="terminal-container glass-panel">
+                            <div class="terminal-header"><span class="terminal-title">Console Output</span></div>
+                            <div class="terminal-body terminal-output"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Service & OS Detection View -->
+                <section id="detection" class="view-section">
+                    <div class="header-section">
+                        <h1>Service & OS Detection</h1>
+                        <p>Identify running services and operating systems</p>
+                    </div>
+                    <div class="scan-layout">
+                        <form class="glass-panel scan-form" data-type="detection">
+                            <div class="form-group">
+                                <label>Target Specification</label>
+                                <input type="text" class="target-input" placeholder="e.g., target.local" required>
+                            </div>
+                            <div class="options-column">
+                                <label class="toggle-control"><input type="checkbox" value="-sV" checked><span class="control"></span><span class="label-text">Service Version Detection <span class="tag">-sV</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="-O" checked><span class="control"></span><span class="label-text">OS Detection <span class="tag">-O</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="-A"><span class="control"></span><span class="label-text">Aggressive Scan (OS, Services, Traceroute) <span class="tag">-A</span></span></label>
+                            </div>
+                            <div class="form-actions mt-20">
+                                <button type="submit" class="btn btn-primary btn-start-scan"><i class="fa-solid fa-play"></i> Initiate Detection</button>
+                            </div>
+                        </form>
+                        <div class="terminal-container glass-panel">
+                            <div class="terminal-header"><span class="terminal-title">Console Output</span></div>
+                            <div class="terminal-body terminal-output"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Evasion & Vuln View (Mock only) -->
+                <section id="evasion" class="view-section">
+                    <div class="header-section">
+                        <h1>Evasion & Vulnerability</h1>
+                        <p>Advanced security auditing (Simulation Only)</p>
+                    </div>
+                    <div class="scan-layout">
+                        <form class="glass-panel scan-form" data-type="evasion" id="mock-form">
+                            <div class="form-group">
+                                <label>Target Specification</label>
+                                <input type="text" class="target-input" placeholder="e.g., 10.0.0.1" required>
+                                <span class="help-text" style="color: var(--accent-red); margin-top:10px; font-weight:600;"><i class="fa-solid fa-triangle-exclamation"></i> Notice: These advanced features are mock simulations due to safety restrictions.</span>
+                            </div>
+                            <div class="options-column">
+                                <label class="toggle-control"><input type="checkbox" value="-f"><span class="control"></span><span class="label-text">Fragment Packets (IDS Evasion) <span class="tag">-f</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="-D RND:10"><span class="control"></span><span class="label-text">Decoy Scan <span class="tag">-D</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="--script vuln"><span class="control"></span><span class="label-text">NSE Vulnerability Scripts <span class="tag">--script vuln</span></span></label>
+                                <label class="toggle-control"><input type="checkbox" value="-sA"><span class="control"></span><span class="label-text">Firewall ACK Scan <span class="tag">-sA</span></span></label>
+                            </div>
+                            <div class="form-actions mt-20">
+                                <button type="submit" class="btn btn-primary btn-start-scan"><i class="fa-solid fa-flask"></i> Run Simulation</button>
+                            </div>
+                        </form>
+                        <div class="terminal-container glass-panel">
+                            <div class="terminal-header"><span class="terminal-title">Console Output</span></div>
+                            <div class="terminal-body terminal-output"></div>
+                        </div>
+                    </div>
+                </section>
+
+                 <section id="topology" class="view-section">
+                    <div class="header-section">
+                        <h1>Network Topology</h1>
+                        <p>Visual representation of discovered devices</p>
+                    </div>
+                    <div class="topology-container glass-panel">
+                        <div class="topology-mock">
+                            <i class="fa-solid fa-network-wired topology-icon"></i>
+                            <p>Topology Map Visualization</p>
+                            <span class="sub-text">Mapping layout generated from recent scan results.</span>
+                            <div class="network-nodes">
+                                <div class="node router">Router<br>192.168.1.1</div>
+                                <div class="connector"></div>
+                                <div class="node switch">Switch</div>
+                                <div class="connector-branch left"></div>
+                                <div class="connector-branch right"></div>
+                                <div class="node server" style="left: 20%;">Server<br>192.168.1.10</div>
+                                <div class="node workstation" style="left: 80%;">Workstation<br>192.168.1.55</div>
+                            </div>
+                        </div>
+                    </div>
+                 </section>
+
+                 <section id="scans" class="view-section">
+                    <div class="header-section">
+                        <h1>Scan History</h1>
+                        <p>Past audits and reports</p>
+                    </div>
+                    <div class="glass-panel padding-20">
+                        <p>Output generation (XML, text, JSON reports) will appear here. No recent history to display.</p>
+                    </div>
+                 </section>
+
+                 <section id="settings" class="view-section">
+                    <div class="header-section">
+                        <h1>Settings</h1>
+                        <p>Dashboard configuration</p>
+                    </div>
+                    <div class="glass-panel padding-20">
+                        <p>Scan scheduling and performance tuning settings are currently disabled in this mockup.</p>
+                    </div>
+                 </section>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
